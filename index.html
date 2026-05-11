@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid-Сервіс пошуку послуг</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-auth" style="float:right; cursor:pointer; font-size:24px;">&times;</span>
+            <h2 id="auth-title">Реєстрація</h2>
+            <form id="auth-form">
+                <input type="text" id="auth-name" placeholder="Ваше ім'я" required>
+                <input type="email" id="auth-email" placeholder="Електронна пошта" required>
+                <input type="password" id="auth-pass" placeholder="Пароль" required>
+                <button type="submit" class="submit-btn">Створити акаунт</button>
+            </form>
+        </div>
+    </div>
+
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="logo.png" alt="logo">
+            <span>Grid</span>
+        </a>
+
+
+
+        <div class="actions">
+            <button class="add-btn" id="open-modal" style="display: none;">➕ Створити оголошення</button>
+
+            <div id="user-profile" style="display: none; align-items: center; gap: 15px;">
+                <span id="user-name-display" style="font-weight: bold;"></span>
+                <button class="logout-btn" id="logout-btn">Вийти</button>
+            </div>
+
+            <button class="login-btn" id="open-auth">Увійти / Реєстрація</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Знайдіть найкращі послуги у вашому місті</h1>
+        <p>Перевірені виконавці, реальні відгуки, доступні ціни</p>
+
+        <div class="search-box">
+            <input type="text" id="search-query" placeholder="Що вам потрібно?">
+            <input type="text" id="city-input" placeholder="Місто (напр. Стрий)">
+            <button id="search-btn">Знайти</button>
+        </div>
+    </section>
+
+    <section class="categories" id="filter-buttons">
+        <button data-filter="all" class="active">📋 Всі категорії</button>
+        <button data-filter="ремонт">🔨 Ремонт</button>
+        <button data-filter="краса">💅 Краса</button>
+        <button data-filter="прибирання">🧹 Прибирання</button>
+        <button data-filter="освіта">📚 Освіта</button>
+        <button data-filter="інше">✨ Інше</button>
+    </section>
+
+    <section class="services">
+        <div class="section-header">
+            <h2>Рекомендовані послуги</h2>
+            <select>
+                <option>За рейтингом</option>
+            </select>
+        </div>
+
+        <div class="cards" id="services-container">
+            <!-- Ремонт - Київ -->
+            <div class="card" data-category="ремонт" data-city="київ">
+                <div class="top-badge">⭐ Топ</div>
+                <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828" alt="Ремонт">
+                <div class="card-body">
+                    <h3>Ремонт кухні</h3>
+                    <p class="author">👤 MasterBuild ✔</p>
+                    <div class="meta">⭐ 4.8 (95) • 📍 Київ</div>
+                    <div class="bottom">
+                        <div><span class="price-label">Ціна</span>
+                            <p>від 1500 грн</p>
+                        </div>
+                        <button>Детальніше</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Краса - Київ -->
+            <div class="card" data-category="краса" data-city="київ">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5" alt="Масаж">
+                <div class="card-body">
+                    <h3>Масаж та релакс</h3>
+                    <p class="author">👤 Relax Studio ✔</p>
+                    <div class="meta">⭐ 4.9 (210) • 📍 Київ</div>
+                    <div class="bottom">
+                        <div><span class="price-label">Ціна</span>
+                            <p>від 600 грн</p>
+                        </div>
+                        <button>Детальніше</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Освіта - Онлайн -->
+            <div class="card" data-category="освіта" data-city="онлайн">
+                <div class="top-badge">⭐ Топ</div>
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="Математика">
+                <div class="card-body">
+                    <h3>Репетитор математики</h3>
+                    <p class="author">👤 Ірина Коваль ✔</p>
+                    <div class="meta">⭐ 4.7 (134) • 📍 Онлайн</div>
+                    <div class="bottom">
+                        <div><span class="price-label">Ціна</span>
+                            <p>від 350 грн</p>
+                        </div>
+                        <button>Детальніше</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ремонт - Київ -->
+            <div class="card" data-category="ремонт" data-city="Київ">
+                <img src="https://media.istockphoto.com/id/2264374784/uk/%D1%84%D0%BE%D1%82%D0%BE/%D1%96%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80-%D0%BD%D0%B0%D0%BB%D0%B0%D1%88%D1%82%D0%BE%D0%B2%D1%83%D1%94-%D1%87%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D1%83-%D1%80%D0%BE%D0%B1%D0%BE%D1%82%D0%B8%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%BE%D1%97-%D1%80%D1%83%D0%BA%D0%B8.jpg?s=2048x2048&w=is&k=20&c=gw0miRPOF5EJMfMNkH4rZ4AjJ6sF7TMxJm-_McQiWck="
+                    alt="Електрик">
+                <div class="card-body">
+                    <h3>Електрик на дім</h3>
+                    <p class="author">👤 PowerFix ✔</p>
+                    <div class="meta">⭐ 4.6 (78) • 📍 Київ</div>
+                    <div class="bottom">
+                        <div><span class="price-label">Ціна</span>
+                            <p>від 200 грн</p>
+                        </div>
+                        <button>Детальніше</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Інше - Львів -->
+            <div class="card" data-category="інше" data-city="Львів">
+                <div class="top-badge">⭐ Топ</div>
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9" alt="Собаки">
+                <div class="card-body">
+                    <h3>Вигул собак</h3>
+                    <p class="author">👤 PetCare ✔</p>
+                    <div class="meta">⭐ 5.0 (52) • 📍 Львів</div>
+                    <div class="bottom">
+                        <div><span class="price-label">Ціна</span>
+                            <p>від 150 грн</p>
+                        </div>
+                        <button>Детальніше</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Прибирання - Львів -->
+            <div class="card" data-category="прибирання" data-city="львів">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952" alt="Прибирання">
+                <div class="card-body">
+                    <h3>Прибирання квартир</h3>
+                    <p class="author">👤 CleanPro ✔</p>
+                    <div class="meta">⭐ 4.7 (156) • 📍 Львів</div>
+                    <div class="bottom">
+                        <div><span class="price-label">Ціна</span>
+                            <p>від 400 грн</p>
+                        </div>
+                        <button>Детальніше</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="logo.png" alt="logo">
+                    <span>Grid</span>
+                </a>
+                <p>Ваш надійний помічник у пошуку перевірених виконавців для будь-яких завдань у вашому місті.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Платформа</h4>
+                <a href="#">Про нас</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Підтримка</h4>
+                <a href="#">Допомога</a>
+                <a href="#">Правила сервісу</a>
+                <a href="#">Контакти</a>
+            </div>
+
+            <div class="footer-social">
+                <h4>Ми в соцмережах</h4>
+                <div class="social-icons">
+                    <a href="#">FB</a>
+                    <a href="#">IG</a>
+                    <a href="#">TG</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Grid. Всі права захищені. Зроблено з любов'ю в Україні.</p>
+        </div>
+    </footer>
+    <div id="modal" class="modal">
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <!-- Оновлений хрестик -->
+                <span class="close-add">&times;</span>
+                <h2>Створити нове оголошення</h2>
+                ...
+            </div>
+        </div>
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Створити нове оголошення</h2>
+            <form id="add-service-form">
+                <input type="text" id="form-title" placeholder="Назва послуги (напр. Ремонт кранів)" required>
+                <input type="text" id="form-author" placeholder="Ваше ім'я або назва компанії" required>
+                <select id="form-category">
+                <option value="ремонт">Ремонт</option>
+                <option value="краса">Краса</option>
+                <option value="прибирання">Прибирання</option>
+                <option value="освіта">Освіта</option>
+                <option value="інше">Інше</option>
+            </select>
+                <input type="text" id="form-city" placeholder="Місто (напр. Стрий)" required>
+                <input type="number" id="form-price" placeholder="Ціна від (грн)" required>
+                <input type="url" id="form-image" placeholder="Посилання на фото (URL)" value="https://images.unsplash.com/photo-1581578731548-c64695cc6952">
+                <button type="submit" class="submit-btn">Опублікувати</button>
+            </form>
+        </div>
+    </div>
+    <!-- Модальне вікно деталей товару -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content detail-content">
+            <span class="close-detail">&times;</span>
+            <div id="detail-info">
+                <!-- Сюди скрипт підставить дані -->
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
